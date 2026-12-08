@@ -14,6 +14,9 @@ const (
 
 // generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
+	if size <= 0 {
+		panic("ошибка,число некорретное")
+	}
 	randSlice := make([]int, size)
 	if len(randSlice) == 0 {
 		return nil
@@ -30,7 +33,6 @@ func generateRandomElements(size int) []int {
 // maximum returns the maximum number of elements.
 func maximum(data []int) int {
 	// ваш код здесь
-
 	if len(data) == 0 {
 		return 0
 	}
