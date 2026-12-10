@@ -51,10 +51,9 @@ func maxChunks(data []int) int {
 		return 0
 	}
 	var wg sync.WaitGroup
-	var mu sync.Mutex
 	lenSlice := len(data)
 	сhunkSize := (lenSlice + CHUNKS - 1) / CHUNKS
-	var maxSlice []int
+	maxSlice := make([]int, CHUNKS)
 	for i := 1; i <= CHUNKS; i++ {
 		wg.Add(1)
 		go func(data []int, i, chunk int) {
@@ -67,27 +66,20 @@ func maxChunks(data []int) int {
 			if start >= end {
 				return
 			}
-			localmax := data[start]
+			localmax := maximum(data[start:end])
 			for _, n := range data[start:end] {
 				if n > localmax {
 					localmax = n
 				}
 			}
-			mu.Lock()
-			maxSlice = append(maxSlice, localmax)
-			mu.Unlock()
+			maxSlice[i-1] = localmax
 		}(data, i, сhunkSize)
 	}
 	wg.Wait()
 	if len(maxSlice) == 0 {
 		return 0
 	}
-	maxN := maxSlice[0]
-	for _, n := range maxSlice {
-		if n > maxN {
-			maxN = n
-		}
-	}
+	maxN := maximum(maxSlice)
 	return maxN
 }
 
